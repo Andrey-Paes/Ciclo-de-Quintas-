@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciclo das quintas tocado</title>
 <meta name="claude:search" content="Página didática e interativa em português sobre o ciclo das quintas, com som. Uma roda clicável toca cada acorde e mostra o campo harmônico, a armadura e o relativo menor de cada tom. Um mapa estrela escuro mostra caminhos de modulação entre tons com acorde pivô e ii–V7–I, tocando a sequência. Ao tocar um acorde, um popup mostra o desenho dele no braço do violão, com outras posições. Exemplos guiados passo a passo mostram armadura, relativo, campo, transposição e modulação. Popup mostra várias formas do acorde no braço (CAGED, tríades, power chords, shells de guitarra), há timbres de piano elétrico, piano e pad com reverb, campos maiores e menores (natural e harmônico) com tríades ou tétrades, e passagens 2-5-1. Visual limpo no estilo Apple.">
 <style>
@@ -292,7 +292,7 @@ select{font:inherit;font-size:16px;background:#1c1d23;color:#fff;border:1px soli
 .pop .nav:hover{background:#e6e6eb}
 .pop .pcount{font-size:13px;color:#6e6e73;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
 .pop .play{white-space:nowrap;margin-left:auto;border:0;border-radius:980px;background:var(--blue);color:#fff;font-size:14px;padding:8px 14px;min-height:36px;cursor:pointer}
-@media(max-width:600px){.pop{left:8px;right:8px;bottom:8px;width:auto;padding:14px 14px 12px;border-radius:22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 14px;align-items:center}.pop .top,.pop .meta,.pop .feel{grid-column:1/-1}.pop h4{font-size:24px}.pop svg{grid-row:3/5;grid-column:1;max-width:130px;margin:0}.pop .notes,.pop .row{grid-column:2}.pop .notes{margin:0;font-size:12.5px}.pop .row{gap:6px}}
+@media(max-width:600px){.pop{left:8px;right:8px;bottom:8px;width:auto;padding:14px 14px 12px;border-radius:22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 14px;align-items:center}.pop .top,.pop .meta,.pop .feel{grid-column:1/-1}.pop h4{font-size:24px}.pop svg{grid-row:3/5;grid-column:1;max-width:130px;margin:0}.pop .notes,.pop .row{grid-column:2}.pop .notes{margin:0;font-size:12.5px}.pop .row{gap:8px 6px;flex-wrap:wrap}.pop .play{flex:1 1 100%;margin-left:0;min-height:42px;font-size:15px;line-height:1.2;-webkit-appearance:none;appearance:none}.pop{bottom:calc(8px + env(safe-area-inset-bottom))}}
 </style>
 <div class="pop" id="pop" role="dialog" aria-label="Acorde no braço do violão" aria-live="polite">
   <div class="top"><div><h4 id="popName">C</h4><p class="q" id="popQ">maior</p></div><button class="x" id="popX" aria-label="Fechar">×</button></div>
