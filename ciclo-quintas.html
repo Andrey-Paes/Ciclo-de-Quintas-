@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo das quintas tocado</title>
+<meta name="claude:search" content="Página didática e interativa em português sobre o ciclo das quintas, com som. Uma roda clicável toca cada acorde e mostra o campo harmônico, a armadura e o relativo menor de cada tom. Um mapa estrela escuro mostra caminhos de modulação entre tons com acorde pivô e ii–V7–I, tocando a sequência. Ao tocar um acorde, um popup mostra o desenho dele no braço do violão, com outras posições. Exemplos guiados passo a passo mostram armadura, relativo, campo, transposição e modulação. Popup mostra várias formas do acorde no braço (CAGED, tríades, power chords, shells de guitarra), há timbres de piano elétrico, piano e pad com reverb, campos maiores e menores (natural e harmônico) com tríades ou tétrades, e passagens 2-5-1. Visual limpo no estilo Apple.">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--green:#248a3d;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.04;letter-spacing:-.035em;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+h3{font-size:20px;letter-spacing:-.01em;margin:0 0 6px}
+.lead{font-size:clamp(19px,2.3vw,22px);color:var(--ink2);max-width:660px;margin:0 0 28px}
+button{font:inherit}
+:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:64px 0 24px;text-align:center}
+.hero .lead{margin:0 auto}
+.sound{display:inline-flex;gap:4px;align-items:center;margin-top:20px;font-size:14px;color:var(--ink2);background:var(--card);border-radius:980px;padding:5px 5px 5px 16px}
+.seg{border:0;background:transparent;border-radius:980px;padding:8px 16px;cursor:pointer;font-size:15px;color:var(--ink);min-height:40px}
+.seg.on{background:var(--ink);color:#fff}
+</style>
+<header class="wrap hero">
+  <h1>O ciclo das quintas, tocado.</h1>
+  <p class="lead">Toque em qualquer tom para ouvir o acorde e ver tudo o que a roda esconde: armadura, relativo menor e o campo harmônico inteiro.</p>
+  <div class="sound" role="group" aria-label="Escolha o timbre"><span>Som</span><button class="seg on" data-tb="ep" aria-pressed="true">Piano elétrico</button><button class="seg" data-tb="piano" aria-pressed="false">Piano</button><button class="seg" data-tb="pad" aria-pressed="false">Pad</button></div>
+  <p style="font-size:13px;color:var(--ink2);margin:10px 0 0">Aumente o volume. O som começa no primeiro toque.</p>
+</header>
+
+<style>
+.stage{background:var(--card);border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.stage svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.sec{cursor:pointer;outline:none}.sec:focus-visible path{stroke:#0071e3}.nd{outline:none}
+.sec path{stroke:#fff;stroke-width:3;transition:fill .15s}
+.maj path{fill:#f2f2f5}.mi path{fill:#e8e8ed}
+.sec:hover path{fill:#e1e1e6}
+.maj.hl path{fill:#dbe9fb}.mi.hl path{fill:#d6f1de}
+.maj.sel path{fill:var(--blue)}.mi.sel path{fill:var(--green)}
+.nm{font:600 23px var(--font);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mi .nm{font-size:16px}
+.acc{font:500 12px var(--font);fill:var(--ink2);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dg{font:600 12px var(--font);text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:var(--blue)}
+.mi .dg{fill:var(--green)}
+.sel .nm,.sel .acc,.sel .dg{fill:#fff}
+.flash path{fill:#ffcc00!important}
+.chint{font:500 12px var(--font);fill:var(--blue);text-anchor:middle}
+.minv .whint:not([hidden]){display:block}.minv .chint{display:none}
+.whint{display:none;margin:8px 0 0;text-align:center;font-size:14px;color:var(--blue)}
+.dgi{font-weight:700;fill:var(--blue)}.vv.alt .dgi{fill:#b25e00}.dm.hl .dgi{fill:#6b4fa3}
+.r0 path{fill:#fbfbfd}.r3 path{fill:#f6f2fc}
+.sec.r1 .nm{font-size:20px}.sec.r2 .nm{font-size:15px}.sec.r0 .nm,.sec.r3 .nm{font-size:12.5px}.sec.r1 .acc{font-size:10px}
+.r0 .nm{fill:var(--ink2)}.r3 .nm{fill:#6b4fa3}
+.vv.alt path{fill:#ffd9b8}.vv.alt .nm{fill:#7a3e00}
+.dm.hl path{fill:#e6dbfa}.dm.hl .nm{fill:#3c2a6e}
+.maj.alt path{fill:#ffd9b8}.maj.alt .nm{fill:#7a3e00}.maj.alt .dg,.maj.alt .acc{fill:#b25e00}
+.sec.off path{fill:#f5f5f7}.sec.off .nm,.sec.off .acc{opacity:.3}
+.sec.pend path{fill:#ffe39a!important}.sec.pend .nm,.sec.pend .dg,.sec.pend .acc{fill:#5c3d00!important}
+.cbig{font:700 54px var(--font);fill:var(--ink);text-anchor:middle;letter-spacing:-2px}
+.csub{font:500 15px var(--font);fill:var(--ink2);text-anchor:middle}
+.arrowtxt{font:500 12px var(--font);fill:var(--ink2);text-anchor:middle}
+.panel .k{font-size:14px;color:var(--ink2);margin:0}
+.panel h3{font-size:34px;letter-spacing:-.03em;margin:2px 0 4px}
+.panel .arm{margin:0 0 18px;color:var(--ink2)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-bottom:18px}
+.chip{border:0;border-radius:14px;padding:10px 6px;background:#f2f2f5;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;transition:background .15s,transform .1s}
+.chip:hover{background:#e6e6eb}
+.chip:active{transform:scale(.97)}
+.chip b{font-size:18px}
+.chip svg{margin-bottom:2px}
+.chip em{font-style:normal;font-size:11.5px;color:var(--ink);opacity:.75}
+.chip span{font-size:12px;color:var(--ink2)}
+.chip.M{background:#e6f0fc}.chip.m{background:#e3f5e8}.chip.d{background:#f1ecfb}
+.chip.on{background:#ffcc00}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:0;border-radius:980px;padding:10px 18px;min-height:44px;cursor:pointer;background:#e8e8ed;color:var(--ink);font-size:15px}
+.pill:hover{background:#dcdce1}
+.pill.p{background:var(--blue);color:#fff}.pill.p:hover{background:#0077ed}
+.tip{font-size:15px;color:var(--ink2);margin:16px 0 0}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.segs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.seg2{display:inline-flex;flex-wrap:wrap;background:#f2f2f5;border-radius:18px;padding:3px;gap:2px}
+.seg2 button{border:0;background:transparent;border-radius:15px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:36px;color:var(--ink)}
+.seg2 button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.fnote{font-size:14px;color:var(--ink2);background:#f5f5f7;border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.pchips button{border:0;border-radius:980px;padding:8px 14px;min-height:40px;background:#fff3d6;color:#5c3d00;cursor:pointer;font-size:15px}
+.pchips button:hover{background:#ffe7ad}.pchips button.on{background:#ffcc00}
+.demo[hidden]{display:none}.demo{grid-column:1/-1;background:#e8f1fd;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.demo .dk{margin:0;font-size:13px;color:var(--blue);font-weight:600}
+.demo .dt{margin:2px 0 0;font-size:19px;line-height:1.4;letter-spacing:-.01em}
+.demo .pill{flex:none;background:#fff}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);padding:18px;gap:20px}}
+html{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.seg{padding:8px 11px;font-size:14px}.sound span{display:none}.sound{padding:4px}.wrap{padding:0 14px}.hero{padding:40px 0 16px}.sound{font-size:13px}.stage{padding:12px;border-radius:22px}.panel h3{font-size:28px}.chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.chip{min-height:56px;padding:8px 2px}.chip b{font-size:16px}.btns .pill{flex:1 1 auto}.learn{padding-top:48px}.step{padding:20px}.step .n{font-size:42px}.print{padding:20px}.nm{font-size:30px}.mi .nm{font-size:21px}.acc{font-size:17px}.dg{font-size:17px}.cbig{font-size:70px}.sec.r1 .nm{font-size:27px}.sec.r2 .nm{font-size:20px}.sec.r0 .nm,.sec.r3 .nm{font-size:16px}.sec.r1 .acc{display:none}.chint{display:none}.whint:not([hidden]){display:block}.csub{font-size:22px}.arrowtxt{display:none}.demo{flex-direction:column;align-items:stretch}.demo .dt{font-size:17px}}
+</style>
+<main class="wrap">
+<section class="stage" id="stage" aria-label="Roda do ciclo das quintas">
+  <div class="demo" id="demo" hidden aria-live="polite"><div><p class="dk" id="demoK">Exemplo</p><p class="dt" id="demoT"></p></div><button class="pill" id="demoStop">Fechar</button></div>
+  <div><svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Ciclo das quintas com tons maiores por fora e relativos menores por dentro"></svg><p class="whint" id="wHint" hidden></p></div>
+  <div class="panel">
+    <p class="k" id="pKind">Tom selecionado</p>
+    <h3 id="pName">C maior</h3>
+    <p class="arm" id="pArm">Armadura sem sustenidos nem bemóis.</p>
+    <div class="segs"><div class="seg2" id="ftype" role="group" aria-label="Tipo de campo"><button data-ft="maior" class="on">Maior</button><button data-ft="natural">Menor natural</button><button data-ft="harmonico">Menor harmônico</button></div>
+    <div class="seg2" id="fsev" role="group" aria-label="Tríades ou tétrades"><button data-sv="0" class="on">Tríades</button><button data-sv="1">Com sétima</button></div></div>
+    <p class="k" style="margin-bottom:8px" id="fLabel">Campo harmônico maior: toque para ouvir</p>
+    <div class="chips" id="chips"></div>
+    <p class="fnote" id="fNote" hidden></p>
+    <div class="btns">
+      <button class="pill p" id="bProg1">Tocar 1 – 4 – 5 – 1</button>
+      <button class="pill" id="bProg2">Tocar 1 – 5 – 6 – 4</button>
+      <button class="pill" id="bScale">Tocar a escala</button>
+      <button class="pill" id="bTwo">Tocar 2 – 5 – 1</button>
+    </div>
+    <p class="tip" id="pTip">Os três tons destacados por fora (graus 4, 1 e 5) e os três por dentro (graus 2, 6 e 3) formam o campo harmônico. Só o grau 7 fica fora da roda.</p>
+    <div class="pass"><p class="k" style="margin:22px 0 8px">2-5-1 como passagem: escolha aonde chegar</p><div class="pchips" id="pass"></div>
+    <p class="tip" id="passTxt" style="margin-top:10px">Antes de qualquer acorde do campo, dá para tocar o 2 e o 5 (V7) dele. O ouvido sente o acorde chegando.</p></div>
+  </div>
+</section>
+
+<style>
+.learn{padding:72px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:var(--card);border-radius:22px;padding:24px}
+.step .n{font-size:52px;font-weight:700;color:var(--blue);line-height:1;letter-spacing:-.04em}
+.step h3{margin-top:10px}
+.step p{margin:0 0 16px;color:var(--ink2);font-size:16px}.step{display:flex;flex-direction:column}.step .demo-b{margin-top:auto;align-self:flex-start}
+.print{margin-top:16px;background:#1d1d1f;color:#f5f5f7;border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.print p{margin:0 0 10px;color:#c7c7cc;font-size:16px}
+.print h3{color:#fff;font-size:22px}
+.story{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 18px}
+.story .st{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:8px 6px;border-radius:14px;background:#2c2c2e;transition:background .15s}
+.story .st.on{background:#3a3a3c;outline:2px solid #ffd60a}
+.story .st b{font-size:16px;color:#fff}.story .st span{font-size:12px;color:#a1a1a6}
+.story .ar{color:#6e6e73;font-size:18px}
+.print .pill.p{background:#ffd60a;color:#1d1d1f}
+.fams{display:grid;gap:8px}
+.fam{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:#2c2c2e;color:#fff;cursor:pointer;font:inherit}
+.fam:hover{background:#3a3a3c}.fam.on{outline:2px solid #ffd60a}
+.fam b{display:block;font-size:16px;color:#fff}.fam .dd{display:block;font-size:14px;color:#a1a1a6;line-height:1.4}
+.fam .fc{display:flex}.fam .fc svg{margin-right:-8px}
+.key i{flex:none;width:28px;height:18px;border-radius:50%;margin-top:3px}
+@media(max-width:820px){.print{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="learn">
+  <h2>Como ler a roda.</h2>
+  <p class="lead">São só quatro ideias. Teste cada uma na roda acima enquanto lê.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Horário sobe uma quinta</h3><p>De C para G são 5 notas (C D E F G). Cada casa no sentido horário ganha um sustenido: G tem 1, D tem 2, A tem 3.</p><button class="pill demo-b" data-demo="1">Ver na roda</button></div>
+    <div class="step"><div class="n">2</div><h3>Anti-horário ganha bemol</h3><p>Voltando de C, cada casa sobe uma quarta e ganha um bemol: F tem 1, B♭ tem 2, E♭ tem 3. Embaixo, F♯ e G♭ são o mesmo som.</p><button class="pill demo-b" data-demo="2">Ver na roda</button></div>
+    <div class="step"><div class="n">3</div><h3>Dentro, o relativo menor</h3><p>Am mora embaixo de C porque usa as mesmas notas e a mesma armadura. O relativo menor fica sempre 3 semitons abaixo do maior.</p><button class="pill demo-b" data-demo="3">Ver na roda</button></div>
+    <div class="step"><div class="n">4</div><h3>Vizinhos formam o campo</h3><p>Pegue o tom, o vizinho da esquerda (grau 4) e o da direita (grau 5). Os três menores embaixo deles são os graus 2, 6 e 3. São os 6 acordes que mais aparecem numa música.</p><button class="pill demo-b" data-demo="4">Ver na roda</button></div>
+  </div>
+
+  <div class="print">
+    <div>
+      <h3>Os acordes contam uma história</h3>
+      <p>Quase toda música faz o mesmo caminho: começa em casa, se afasta, cria tensão e volta. É por isso que cada grau tem uma personalidade.</p>
+      <div class="story" id="story"></div>
+      <button class="pill p" id="bStory">Ouvir a história</button>
+    </div>
+    <div>
+      <h3>Três famílias de acordes</h3>
+      <p>Os 7 graus se dividem em três funções. Acordes da mesma família podem trocar de lugar sem a música perder o sentido.</p>
+      <div class="fams" id="fams"></div>
+    </div>
+  </div>
+  </div>
+<h2 style="margin-top:72px">Na prática.</h2>
+  <p class="lead">Três situações que acontecem no ensaio. Toque em ver na roda e acompanhe passo a passo, com som.</p>
+  <div class="steps">
+    <div class="step"><h3>Descobrir o tom de uma música</h3><p>A cifra só tem G, C, D e Em. Em que tom ela está?</p><button class="pill p demo-b" data-demo="5">Ver na roda</button></div>
+    <div class="step"><h3>Transpor para outro tom</h3><p>O cantor pediu para subir de C para D. Como fica C, Am, F, G?</p><button class="pill p demo-b" data-demo="6">Ver na roda</button></div>
+    <div class="step"><h3>A progressão do louvor</h3><p>1 – 5 – 6 – 4 aparece em centenas de músicas. Como montar em E?</p><button class="pill p demo-b" data-demo="7">Ver na roda</button></div>
+  </div>
+</section>
+
+<style>
+.mod{margin-top:72px;background:#101114;color:#f5f5f7;padding:64px 0}
+.mod h2{color:#fff}.mod .lead{color:#a1a1a6}
+.modgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+.starwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.star{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.drag{display:none;font-size:13px;color:#a1a1a6;margin:6px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.presets .pill{font-size:14px;min-height:40px;padding:8px 14px}
+.ex{margin:0 0 6px;font-size:16px;color:#ffd60a}
+@media(max-width:600px){.mod{padding:48px 0}.star .nd circle{r:25px}.star .nd.key circle{r:29px}.star .nd text{font-size:17px}.star .nd.key text{font-size:21px}.star .sp{stroke-width:2.5}.ctl{grid-template-columns:minmax(0,1fr)}.rc{flex:1 1 calc(50% - 8px)}.bar{grid-template-columns:72px minmax(0,1fr) 24px}.notes{margin-top:28px}}
+.nd{cursor:pointer}
+.nd circle{fill:#18191f;stroke-width:2;transition:fill .15s}
+.nd text{font:600 13px var(--font);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.nd.key text{font-size:16px}
+.nd:hover circle{fill:#262730}
+.nd.hot circle{fill:currentColor}.nd.hot text{fill:#101114}
+.nd.o circle{stroke:#fff;stroke-width:4}
+.nd.now circle{fill:#fff}.nd.now text{fill:#101114}
+.sp{fill:none;stroke:#34353d;stroke-width:1.5}
+.sp.hot{stroke:#ffd60a;stroke-width:2.5}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
+.ctl label{font-size:13px;color:#a1a1a6;display:grid;gap:6px}
+select{font:inherit;font-size:16px;background:#1c1d23;color:#fff;border:1px solid #3a3b44;border-radius:12px;padding:10px 12px;min-height:44px}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.rc{border:0;border-radius:14px;padding:10px 12px;min-width:84px;background:#1c1d23;color:#fff;cursor:pointer;text-align:left;transition:background .15s}
+.rc b{display:block;font-size:20px}
+.rc span{font-size:12px;color:#a1a1a6}
+.rc.on{background:#ffd60a;color:#101114}.rc.on span{color:#3a3000}
+.why{font-size:16px;color:#c7c7cc;margin:0 0 16px}
+.mod .pill{background:#2c2d35;color:#fff}.mod .pill:hover{background:#3a3b44}
+.mod .pill.p{background:#ffd60a;color:#101114}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 0;font-size:14px;color:#a1a1a6}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;border:2px solid}
+.bars{margin-top:26px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px;color:#c7c7cc}
+.bar div{height:10px;border-radius:5px;background:#2c2d35;overflow:hidden}
+.bar div i{display:block;height:100%;background:#ffd60a;border-radius:5px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.notes div{background:#1c1d23;border-radius:20px;padding:22px}
+.notes h3{color:#fff}.notes p{margin:0;color:#a1a1a6;font-size:16px}
+@media(max-width:860px){.modgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</main>
+<section class="mod">
+  <div class="wrap">
+    <h2>O mapa para mudar de tom.</h2>
+    <p class="lead">No centro, os 12 tons maiores na ordem do ciclo. Cada raio mostra o caminho que leva até aquele tom: grau 6, depois 2, depois 5 (V7), e chega no 1. Escolha de onde sai e para onde vai.</p>
+    <div class="modgrid">
+      <div>
+        <div class="starwrap" id="starwrap"><svg class="star" id="star" viewBox="24 24 652 652" role="img" aria-label="Mapa de modulação em forma de estrela"></svg></div>
+        <div class="legend">
+          <span><i style="border-color:#ff5c7a"></i>Tom (grau 1)</span>
+          <span><i style="border-color:#ffd60a"></i>Dominante (grau 5, V7)</span>
+          <span><i style="border-color:#40d6c8"></i>Menores (graus 2 e 6)</span>
+        </div>
+      </div>
+      <div>
+        <p class="k" style="color:#a1a1a6;margin:0 0 8px;font-size:14px">Exemplos para ouvir</p>
+        <div class="presets" id="presets"></div>
+        <div class="ctl">
+          <label>Estou em<select id="sO"></select></label>
+          <label>Quero ir para<select id="sD"></select></label>
+        </div>
+        <p class="ex" id="ex"></p><div class="route" id="route"></div>
+        <p class="why" id="why"></p>
+        <div class="btns"><button class="pill p" id="bRoute">Tocar a modulação</button><button class="pill" id="bSwap">Inverter</button></div>
+        <p class="tip" style="color:#a1a1a6">Dica: toque num tom do centro para defini-lo como origem; o próximo toque escolhe o destino. Qualquer outro círculo só toca o acorde.</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3>Acorde pivô</h3><p>É um acorde que pertence aos dois tons. O ouvido ainda acha que está no tom antigo, mas ele já é um degrau do novo. É a ponte mais suave.</p></div>
+      <div><h3>2 – 5 – 1</h3><p>A preparação mais usada para firmar um tom novo. O 5 (V7) cria tensão, e a resolução no 1 convence o ouvido de que a casa mudou.</p></div>
+      <div><h3>Sem acorde em comum</h3><p>Quando os tons estão longe na roda, vá direto ao 2 e ao 5 (V7) do destino. É o que acontece no hino que sobe meio tom no último verso.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pop{position:fixed;right:20px;bottom:20px;z-index:20;width:470px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;align-items:center;background:#fff;color:#1d1d1f;border-radius:24px;padding:18px 18px 16px;box-shadow:0 20px 50px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.05);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .22s,opacity .22s}
+.pop.open{transform:none;opacity:1;pointer-events:auto}
+.pop .top{display:flex;justify-content:space-between;align-items:flex-start}
+.pop h4{margin:0;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.pop .q{margin:2px 0 0;font-size:14px;color:#6e6e73}
+.pop .x{border:0;background:#f2f2f5;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;color:#1d1d1f}
+.pop svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.pop .row{display:flex;gap:8px;flex-wrap:wrap}
+.pop .pill{min-height:40px;padding:8px 14px;font-size:14px}
+.pop .ttxt{font:500 13px var(--font);fill:#6e6e73;text-anchor:middle;dominant-baseline:central}
+.pop .dot{font:600 12px var(--font);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.pop .notes{font-size:13px;color:#6e6e73;margin:6px 0 12px}
+.pop .feel{display:flex;gap:10px;align-items:center;background:#f5f5f7;border-radius:14px;padding:8px 10px;margin-top:8px;font-size:13.5px;line-height:1.35}
+.pop .feel svg{flex:none;width:36px!important;height:36px!important;max-width:none!important;margin:0!important;grid-row:auto!important}
+.pop .feel b{font-weight:600}
+.pop .top,.pop .meta,.pop .feel{grid-column:1/-1}
+.pop svg#popSvg{grid-row:4/6;grid-column:1;max-width:150px;margin:0}
+.pop .notes,.pop .row{grid-column:2}
+.pop .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}
+.pop .cat{font-size:12px;font-weight:600;border-radius:980px;padding:3px 10px}
+.pop .cat.vl{background:#e6f0fc;color:#0a4d9c}.pop .cat.cg{background:#e3f5e8;color:#1d6b33}.pop .cat.gt{background:#fde7ec;color:#a3203f}
+.pop .pn{font-size:12px;color:#6e6e73;margin-left:auto}
+.pop .sh{margin:0;width:100%;font-size:14px;color:#1d1d1f}
+.pop .row{flex-wrap:nowrap;align-items:center;gap:6px}
+.pop .nav{border:0;width:36px;height:36px;border-radius:50%;background:#f2f2f5;font-size:20px;line-height:1;cursor:pointer;color:#1d1d1f;flex:none}
+.pop .nav:hover{background:#e6e6eb}
+.pop .pcount{font-size:13px;color:#6e6e73;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+.pop .play{white-space:nowrap;margin-left:auto;border:0;border-radius:980px;background:var(--blue);color:#fff;font-size:14px;padding:8px 14px;min-height:36px;cursor:pointer}
+@media(max-width:600px){.pop{left:8px;right:8px;bottom:8px;width:auto;padding:14px 14px 12px;border-radius:22px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 14px;align-items:center}.pop .top,.pop .meta,.pop .feel{grid-column:1/-1}.pop h4{font-size:24px}.pop svg{grid-row:3/5;grid-column:1;max-width:130px;margin:0}.pop .notes,.pop .row{grid-column:2}.pop .notes{margin:0;font-size:12.5px}.pop .row{gap:6px}}
+</style>
+<div class="pop" id="pop" role="dialog" aria-label="Acorde no braço do violão" aria-live="polite">
+  <div class="top"><div><h4 id="popName">C</h4><p class="q" id="popQ">maior</p></div><button class="x" id="popX" aria-label="Fechar">×</button></div>
+  <div class="feel" id="popFeel"></div>
+  <div class="meta"><span class="cat vl" id="popCat">Violão</span><span class="pn" id="popN">Posição 1 de 1</span><p class="sh" id="popShape"></p></div>
+  <svg id="popSvg" viewBox="0 0 220 282"></svg>
+  <p class="notes" id="popNotes"></p>
+  <div class="row"><button class="nav" id="popPrev" aria-label="Posição anterior">‹</button><span class="pcount" id="popN2">1 / 1</span><button class="nav" id="popNext" aria-label="Próxima posição">›</button><button class="play" id="popPlay">▶ Tocar</button></div>
+</div>
+<script>
+{
+const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const KEYS=[0,7,2,9,4,11,6,1,8,3,10,5];
+const KN=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
+const MN=['Am','Em','Bm','F#m','C#m','G#m','D#m','Bbm','Fm','Cm','Gm','Dm'];
+const ACC=[0,1,2,3,4,5,6,-5,-4,-3,-2,-1];
+const SO=['F#','C#','G#','D#','A#','E#'],FO=['Bb','Eb','Ab','Db','Gb','Cb'];
+const DEG=[['I',0,''],['ii',2,'m'],['iii',4,'m'],['IV',5,''],['V',7,''],['vi',9,'m'],['vii°',11,'°']];
+const disp=n=>n[0]+n.slice(1).replace('#','♯').replace(/^b/,'♭').replace('(b5)','(♭5)');
+const spell=(pc,k)=>k===6&&pc===5?'E#':(ACC[k]<0?FL:SH)[pc];
+const field=k=>DEG.map(([d,i,q])=>{const pc=(KEYS[k]+i)%12;return{deg:d,pc,q,name:spell(pc,k)+q}});
+const mod=n=>((n%12)+12)%12;
+const $=id=>document.getElementById(id);
+
+/* ---------- som ---------- */
+let ac,master,timbre='ep';
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function impulse(sec){const sr=ac.sampleRate,len=Math.floor(sr*sec),b=ac.createBuffer(2,len,sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<len;i++){const t=i/len,k=.85-.8*t;lp+=k*((Math.random()*2-1)-lp);d[i]=lp*Math.pow(1-t,2.2)}}return b}
+function audio(){
+  if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;comp.connect(ac.destination);
+    const out=ac.createGain();out.gain.value=.95;out.connect(comp);
+    const tone=ac.createBiquadFilter();tone.type='lowpass';tone.frequency.value=6500;tone.connect(out);
+    master=ac.createGain();master.gain.value=.8;master.connect(tone);
+    const pre=ac.createDelay();pre.delayTime.value=.035;const conv=ac.createConvolver();conv.buffer=impulse(3.6);
+    const wet=ac.createGain();wet.gain.value=.42;master.connect(pre);pre.connect(conv);conv.connect(wet);wet.connect(out);
+    const dl=ac.createDelay();dl.delayTime.value=.34;const fb=ac.createGain();fb.gain.value=.22;const dw=ac.createGain();dw.gain.value=.1;
+    const dlp=ac.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2500;
+    master.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(dw);dw.connect(conv);dw.connect(out);
+  }
+  if(ac.state==='suspended')ac.resume();
+  return ac;
+}
+function panner(v){if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,v));return p}return ac.createGain()}
+/* piano elétrico: FM suave com coro */
+function ep(m,t,dur,vel,pan=0){
+  const f=hz(m),out=ac.createGain();
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vel,t+.006);
+  out.gain.setTargetAtTime(0,t+.01,1.6+Math.max(0,(60-m))*.03);out.gain.setTargetAtTime(0,t+dur,.4);
+  out.connect(master);
+  [-5,5].forEach(d=>{
+    const car=ac.createOscillator(),md=ac.createOscillator(),mg=ac.createGain(),cg=ac.createGain(),pn=panner(pan+(d<0?-.3:.3));
+    car.type='sine';md.type='sine';car.frequency.value=f;md.frequency.value=f;car.detune.value=d;md.detune.value=d;
+    mg.gain.setValueAtTime(f*1.6,t);mg.gain.setTargetAtTime(f*.18,t,.2);
+    md.connect(mg);mg.connect(car.frequency);cg.gain.value=.5;car.connect(cg);cg.connect(pn);pn.connect(out);
+    car.start(t);md.start(t);car.stop(t+dur+2.2);md.stop(t+dur+2.2);
+  });
+}
+/* piano suave: parciais harmônicos que somem aos poucos */
+function felt(m,t,dur,vel,pan=0){
+  const f=hz(m),out=ac.createGain(),pn=panner(pan),lp=ac.createBiquadFilter();
+  lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*9),t);lp.frequency.setTargetAtTime(f*3,t,.5);
+  out.gain.value=vel;out.gain.setTargetAtTime(0,t+dur,.35);out.connect(lp);lp.connect(pn);pn.connect(master);
+  [1,2,3,4,5,6].forEach(n=>{
+    const o=ac.createOscillator(),g=ac.createGain(),a=1/Math.pow(n,1.4);
+    o.type='sine';o.frequency.value=f*n*(1+.0004*n*n);o.detune.value=n===1?-2:2;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.setTargetAtTime(0,t+.004,(2.4-Math.max(0,m-60)*.03)/Math.pow(n,.7));
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+2.5);
+  });
+}
+/* pad: cordas sintéticas largas e quentes */
+function pad(m,t,dur,vel,pan=0){
+  const f=hz(m),out=ac.createGain(),lp=ac.createBiquadFilter();
+  lp.type='lowpass';lp.Q.value=.6;lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1800,t+.6);lp.frequency.setTargetAtTime(1100,t+.6,.8);
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vel*.75,t+.35);out.gain.setTargetAtTime(0,t+dur,.7);
+  lp.connect(out);out.connect(master);
+  [-9,0,9].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),pn=panner(pan+(i-1)*.45);
+    o.type='sawtooth';o.frequency.value=f;o.detune.value=d;g.gain.value=.22;o.connect(g);g.connect(pn);pn.connect(lp);o.start(t);o.stop(t+dur+3)});
+  const s=ac.createOscillator(),sg=ac.createGain();s.type='sine';s.frequency.value=f/2;sg.gain.value=.25;s.connect(sg);sg.connect(lp);s.start(t);s.stop(t+dur+3);
+}
+const VOICE={ep,piano:felt,pad};
+function playNote(m,t,dur,vel,pan){VOICE[timbre](m,t,dur,vel,pan)}
+const STR=[40,45,50,55,59,64],OPN=[4,9,2,7,11,4];
+function strumF(f,t,gap=.05){let k=0;f.forEach((x,i)=>{if(x>=0){playNote(STR[i]+x,t+k*gap,1.8,.1,(i-2.5)*.14);k++}})}
+const IV={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],'°':[0,3,6],m7:[0,3,7,10],maj7:[0,4,7,11],'ø':[0,3,6,10],'+':[0,4,8],'°7':[0,3,6,9]};
+const SUF={'':'',m:'m','7':'7','°':'°',m7:'m7',maj7:'7M','ø':'m7(b5)','+':'+','°7':'°7'};
+function voicing(pc,q){const v=[36+pc];if(IV[q].length===3)v.push(48+pc);IV[q].forEach(i=>{const p=(pc+i)%12;v.push(57+mod(p-57))});return v.sort((a,b)=>a-b)}
+function chord(pc,q,t,dur=1.8){audio();const t0=t??ac.currentTime+.03;
+  voicing(pc,q).forEach((m,i)=>playNote(m,t0+i*.014,dur,i===0?.15:.09,(i-2)*.15))}
+function seq(list,onStep,step=1.15){
+  audio();const t=ac.currentTime+.06;
+  list.forEach((c,i)=>{chord(c.pc,c.q,t+i*step,step*.95);setTimeout(()=>onStep&&onStep(i),(i*step+.06)*1000)});
+  setTimeout(()=>onStep&&onStep(-1),(list.length*step+.3)*1000);
+}
+document.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{timbre=b.dataset.tb;audio();
+  document.querySelectorAll('[data-tb]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});chord(0,'')});
+
+/* ---------- roda ---------- */
+const C=300,ang=i=>(i*30-90)*Math.PI/180,P=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+function sec(r1,r2,i){const a1=ang(i)-Math.PI/12,a2=ang(i)+Math.PI/12;const[x1,y1]=P(r2,a1),[x2,y2]=P(r2,a2),[x3,y3]=P(r1,a2),[x4,y4]=P(r1,a1);
+  return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`}
+const accTxt=n=>n>0?n+'♯':n<0?(-n)+'♭':'—';
+let view='',pend=null;
+function buildWheel(v){
+  if(v===view)return;view=v;pend=null;
+  let w='<title>Ciclo das quintas</title>',cr=134;
+  for(let i=0;i<12;i++){
+    const T=(r,cls,id)=>{const[x,y]=P(r,ang(i));return`<text class="${cls}" ${id?`id="${id}"`:''} x="${x}" y="${y}">`};
+    if(v==='maj'){
+      w+=`<g class="sec maj" data-i="${i}" data-t="M" tabindex="0" role="button" aria-label="${KN[i]} maior"><path d="${sec(208,295,i)}"/>${T(250,'nm')}${disp(KN[i])}</text>${T(279,'acc')}${accTxt(ACC[i])}</text>${T(222,'dg','do'+i)}</text></g>`;
+      w+=`<g class="sec mi" data-i="${i}" data-t="m" tabindex="0" role="button" aria-label="${MN[i]}, relativo menor de ${KN[i]}"><path d="${sec(138,208,i)}"/>${T(180,'nm')}${disp(MN[i])}</text>${T(152,'dg','di'+i)}</text></g>`;
+    }else{
+      cr=102;
+      const vpc=mod(KEYS[i]+4),dpc=mod(KEYS[i]+11);
+      w+=`<g class="sec vv r0" data-i="${i}" data-t="V" tabindex="0" role="button" aria-label="${spell(vpc,i)} maior, 5 do menor harmônico"><path d="${sec(264,296,i)}"/>${T(280,'nm','nv'+i)}${disp(spell(vpc,i))}</text></g>`;
+      w+=`<g class="sec mi r1" data-i="${i}" data-t="m" tabindex="0" role="button" aria-label="${MN[i]}"><path d="${sec(198,264,i)}"/>${T(236,'nm')}${disp(MN[i])}</text>${T(209,'dg','di'+i)}</text></g>`;
+      w+=`<g class="sec maj r2" data-i="${i}" data-t="M" tabindex="0" role="button" aria-label="${KN[i]} maior, relativo"><path d="${sec(140,198,i)}"/>${T(174,'nm')}${disp(KN[i])}</text>${T(151,'dg','do'+i)}</text></g>`;
+      w+=`<g class="sec dm r3" data-i="${i}" data-t="d" tabindex="0" role="button" aria-label="${spell(dpc,i)} diminuto"><path d="${sec(106,140,i)}"/>${T(123,'nm','nd'+i)}${disp(spell(dpc,i))}°</text></g>`;
+    }
+  }
+  w+=`<circle cx="300" cy="300" r="${cr}" fill="#fff"/><text class="cbig" id="cBig" x="300" y="300">C</text><text class="chint" id="cHint" x="300" y="${v==='maj'?372:356}"></text><text class="csub" id="cSub" x="300" y="332">maior</text>`+(v==='maj'?`<text class="arrowtxt" x="300" y="210">↻ sobe uma quinta</text>`:'');
+  $('wheel').innerHTML=w;
+  $('stage').classList.toggle('minv',v==='min');
+}
+buildWheel('maj');
+
+let cur=0,curT='M';
+function fmtArm(k){const n=ACC[k];if(!n)return'Armadura sem sustenidos nem bemóis.';
+  const list=(n>0?SO.slice(0,n):FO.slice(0,-n)).map(disp).join(', ');
+  return`Armadura com ${Math.abs(n)} ${n>0?(n>1?'sustenidos':'sustenido'):(n<-1?'bemóis':'bemol')}: ${list}.`+(k===6?' Também pode ser escrito como G♭ maior, com 6 bemóis.':'');}
+
+const dn=d=>({I:1,i:1,ii:2,'ii°':2,iii:3,III:3,'III+':3,IV:4,iv:4,V:5,v:5,vi:6,VI:6,VII:7,'vii°':7}[d]||d);
+const FACE={
+  casa:['Casa','#c9f0d3','happy','','smile','Repouso. É onde a música descansa e termina.'],
+  preparo:['Preparando','#d6e8fb','dot','one','flat','Começa a sair de casa e costuma vir antes do 5.'],
+  saudade:['Saudade','#d4f1ef','dot','soft','smallfrown','Suave e nostálgico, meio caminho entre alegre e triste.'],
+  esperanca:['Esperança','#fff0b3','dot','up','bigsmile','Abre e ilumina, como se a música respirasse.'],
+  tensao:['Tensão','#ffd9b8','wide','up','o','Fica suspenso e pede para voltar ao 1.'],
+  tristeza:['Tristeza','#dcdcf7','dot','worried','frown','Triste, mas ainda estável. Muito usado em momentos de reflexão.'],
+  instavel:['Instável','#ffd0d6','wide','worried','wavy','Sem chão e bem tenso. Quase sempre resolve logo em seguida.'],
+  sonhador:['Sonhador','#ead9fb','closed','','smile','Brilhante e cheio de cor, dá sensação de amplitude.'],
+  epico:['Épico','#ffe1a6','dot','angry','bigsmile','Grandioso, com cara de vitória.'],
+  misterio:['Mistério','#e3d9f2','half','one','smirk','Estranho e suspenso, como uma pergunta no ar.'],
+  pensativo:['Pensativo','#e5e5ea','side','','flat','Reflexivo, puxa pouco para casa.'],
+  melancolia:['Melancolia','#cfe3f3','closed','worried','smallfrown','É a casa do tom menor: repouso, mas com tristeza.']
+};
+const FEELS={maior:['casa','preparo','saudade','esperanca','tensao','tristeza','instavel'],
+  natural:['melancolia','instavel','esperanca','tristeza','pensativo','sonhador','epico'],
+  harmonico:['melancolia','instavel','misterio','tristeza','tensao','sonhador','instavel']};
+function face(t,size=30){
+  const[,c,e,b,m]=FACE[t],K='#1d1d1f',st=`stroke="${K}" stroke-width="1.6" stroke-linecap="round" fill="none"`;
+  let g=`<circle cx="16" cy="16" r="15" fill="${c}" stroke="rgba(0,0,0,.12)"/>`;
+  const E={dot:x=>`<circle cx="${x}" cy="13.5" r="1.9" fill="${K}"/>`,
+    wide:x=>`<circle cx="${x}" cy="13.5" r="3.1" fill="#fff" stroke="${K}" stroke-width="1.2"/><circle cx="${x}" cy="13.8" r="1.4" fill="${K}"/>`,
+    happy:x=>`<path d="M${x-2.6} 14.5 Q${x} 10.8 ${x+2.6} 14.5" ${st}/>`,
+    closed:x=>`<path d="M${x-2.6} 12.8 Q${x} 15.8 ${x+2.6} 12.8" ${st}/>`,
+    half:x=>`<path d="M${x-2.6} 13 H${x+2.6}" ${st}/><circle cx="${x}" cy="14.6" r="1.3" fill="${K}"/>`,
+    side:x=>`<circle cx="${x+1.4}" cy="12.6" r="1.9" fill="${K}"/>`}[e];
+  g+=E(11)+E(21);
+  const B={up:`<path d="M8.5 8.6 Q11 6.4 13.5 8.6" ${st}/><path d="M18.5 8.6 Q21 6.4 23.5 8.6" ${st}/>`,
+    worried:`<path d="M8.5 9 L13.5 7.2" ${st}/><path d="M18.5 7.2 L23.5 9" ${st}/>`,
+    angry:`<path d="M8.5 7.2 L13.5 9" ${st}/><path d="M18.5 9 L23.5 7.2" ${st}/>`,
+    one:`<path d="M18.5 8 Q21 5.8 23.5 8" ${st}/>`,
+    soft:`<path d="M9 8.8 L13 8.2" ${st}/><path d="M19 8.2 L23 8.8" ${st}/>`}[b]||'';
+  const M={smile:`<path d="M11 20 Q16 24.5 21 20" ${st}/>`,
+    bigsmile:`<path d="M10 19 Q16 27 22 19 Z" fill="${K}"/>`,
+    flat:`<path d="M12 21.5 H20" ${st}/>`,
+    smallfrown:`<path d="M12.5 22.5 Q16 20.3 19.5 22.5" ${st}/>`,
+    frown:`<path d="M11 23.5 Q16 18.5 21 23.5" ${st}/>`,
+    o:`<ellipse cx="16" cy="21.8" rx="2.5" ry="3" fill="${K}"/>`,
+    wavy:`<path d="M10.5 21.5 q1.4 -2 2.75 0 t2.75 0 t2.75 0 t2.75 0" ${st}/>`,
+    smirk:`<path d="M12 21.6 Q17 22.8 20.5 19.6" ${st}/>`}[m];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${g+B+M}</svg>`;
+}
+const famF=q=>({m7:'m',maj7:'','ø':'°','°7':'°'}[q]??q);
+function feelFor(c){const f=fieldP();const i=f.findIndex(x=>x.pc===c.pc&&famF(x.q)===famF(c.q));
+  if(i>=0)return{t:FEELS[ftype][i],ctx:`grau ${dn(f[i].deg)} no tom escolhido`};
+  return{t:{'':'esperanca',m:'tristeza','7':'tensao','°':'instavel','°7':'instavel','ø':'instavel',maj7:'sonhador',m7:'saudade','+':'misterio'}[c.q]||'casa',ctx:'fora do campo escolhido'}}
+const FDEF={
+  maior:{root:0,nm:'maior',deg:[['I',0,''],['ii',2,'m'],['iii',4,'m'],['IV',5,''],['V',7,''],['vi',9,'m'],['vii°',11,'°']],sev:['maj7','m7','m7','maj7','7','m7','ø'],sc:[0,2,4,5,7,9,11,12]},
+  natural:{root:9,nm:'menor natural',deg:[['i',0,'m'],['ii°',2,'°'],['III',3,''],['iv',5,'m'],['v',7,'m'],['VI',8,''],['VII',10,'']],sev:['m7','ø','maj7','m7','m7','maj7','7'],sc:[0,2,3,5,7,8,10,12]},
+  harmonico:{root:9,nm:'menor harmônico',deg:[['i',0,'m'],['ii°',2,'°'],['III+',3,'+'],['iv',5,'m'],['V',7,''],['VI',8,''],['vii°',11,'°']],sev:['m','ø','+','m7','7','maj7','°7'],sc:[0,2,3,5,7,8,11,12]}
+};
+let ftype='maior',sev=0;
+function fieldP(){const d=FDEF[ftype],r=mod(KEYS[cur]+d.root);
+  return d.deg.map(([n,i,q],j)=>{const pc=mod(r+i),qq=sev?d.sev[j]:q;return{deg:n,pc,q:qq,base:q,name:spell(pc,cur)+SUF[qq]}})}
+const qClass=q=>['','maj7','7','+'].includes(q)?'M':['m','m7'].includes(q)?'m':'d';
+function selectKey(k,t){
+  cur=k;curT=t;
+  if(t==='M')ftype='maior';else if(ftype==='maior')ftype='natural';
+  renderPanel();
+}
+function renderPanel(){
+  const k=cur,minor=ftype!=='maior',L=mod(k-1),R=mod(k+1),d=FDEF[ftype];
+  buildWheel(minor?'min':'maj');
+  document.querySelectorAll('.sec').forEach(g=>g.classList.remove('hl','sel'));
+  [L,k,R].forEach(i=>{document.querySelector(`.maj[data-i="${i}"]`).classList.add('hl');document.querySelector(`.mi[data-i="${i}"]`).classList.add('hl')});
+  document.querySelector(`.${minor?'mi':'maj'}[data-i="${k}"]`).classList.add('sel');
+  for(let i=0;i<12;i++){$('do'+i).textContent='';$('di'+i).textContent=''}
+  const lab=minor?['6','3','7','4','1','5']:['4','1','5','2','6','3'];
+  [L,k,R].forEach((i,j)=>{$('do'+i).textContent=lab[j];$('di'+i).textContent=lab[j+3]});
+  document.querySelectorAll('.sec.alt,.sec.off').forEach(g=>g.classList.remove('alt','off'));
+  if(ftype==='harmonico'){
+    const V5=view==='min'?k:mod(k+4),sel=view==='min'?'.vv':'.maj';
+    document.querySelector(`${sel}[data-i="${V5}"]`).classList.add('alt');if(view==='maj')$('do'+V5).textContent='5';
+    document.querySelector(`.mi[data-i="${R}"]`).classList.add('off');$('di'+R).textContent='';
+    document.querySelector(`.maj[data-i="${R}"]`).classList.add('off');$('do'+R).textContent='';
+    $('do'+k).textContent='3+';
+  }
+  if(view==='min'){
+    document.querySelector(`.dm[data-i="${k}"]`).classList.add('hl');
+    for(let i=0;i<12;i++){[['nv',mod(KEYS[i]+4),''],['nd',mod(KEYS[i]+11),'°']].forEach(([p,pc,q])=>{$(p+i).textContent=disp(spell(pc,i))+q})}
+    $('nd'+k).innerHTML=disp(spell(mod(KEYS[k]+11),k))+'° <tspan class="dgi">2</tspan>';
+    if(ftype==='harmonico')$('nv'+k).innerHTML=disp(spell(mod(KEYS[k]+4),k))+' <tspan class="dgi">5</tspan>';
+  }
+  hint(...baseHint());
+  const mName=disp(MN[k].slice(0,-1));
+  $('cBig').textContent=minor?disp(MN[k]):disp(KN[k]);
+  $('cSub').textContent=(minor?'menor · ':'maior · ')+accTxt(ACC[k]);
+  $('pKind').textContent=minor?'Tom menor selecionado':'Tom selecionado';
+  $('pName').textContent=minor?`${mName} ${d.nm}`:`${disp(KN[k])} maior`;
+  $('pArm').textContent=fmtArm(k)+(minor?` É a mesma armadura de ${disp(KN[k])} maior, o relativo.`:'');
+  document.querySelectorAll('#ftype button').forEach(b=>b.classList.toggle('on',b.dataset.ft===ftype));
+  document.querySelectorAll('#fsev button').forEach(b=>b.classList.toggle('on',+b.dataset.sv===sev));
+  $('fLabel').textContent=`Campo harmônico ${d.nm}${sev?' com sétima':''}. Cada rosto mostra a sensação do acorde neste tom.`;
+  const f=fieldP(),lead=spell(mod(KEYS[k]+9+11),k);
+  $('chips').innerHTML=f.map((c,i)=>`<button class="chip ${qClass(c.q)}" data-c="${i}" title="${FACE[FEELS[ftype][i]][5]}">${face(FEELS[ftype][i])}<b>${disp(c.name)}</b><span>grau ${dn(c.deg)}</span><em>${FACE[FEELS[ftype][i]][0]}</em></button>`).join('');
+  const notes={
+    maior:'',
+    natural:`Menor natural: as mesmas 7 notas de ${disp(KN[k])} maior, começando do ${mName}. Soa melancólico, mas o v menor puxa pouco para o i.`,
+    harmonico:`Menor harmônico: igual ao natural, mas a 7ª nota sobe meio tom (vira ${disp(lead)}). Isso transforma o 5 menor em 5 maior e cria o 5 com sétima, que puxa forte de volta para o ${mName}m. Por isso é o menor mais usado em hinos.`
+  }[ftype];
+  $('fNote').hidden=!notes;$('fNote').textContent=notes;
+  $('pTip').textContent=minor
+    ?`Na roda menor, os menores ficam por fora: ${disp(MN[L])} (4), ${mName}m (1) e ${disp(MN[R])} (5). Os maiores ficam por dentro (6, 3 e 7), o diminuto do grau 2 fica na faixa roxa e o 5 do menor harmônico fica na faixa mais externa.`
+    :`Por fora: ${disp(KN[L])} (grau 4), ${disp(KN[k])} (grau 1) e ${disp(KN[R])} (grau 5). Por dentro, os menores embaixo deles. Só o grau 7 fica fora da roda.`;
+  $('bTwo').textContent='Tocar 2 – 5 – 1';
+  $('pass').innerHTML=f.map((c,i)=>['','m'].includes(c.base)?`<button data-t="${i}">até ${disp(c.name)}</button>`:'').join('');
+  renderStory();
+  $('passTxt').textContent='Antes de qualquer acorde do campo, dá para tocar o 2 e o 5 (V7) dele. O ouvido sente o acorde chegando.';
+}
+document.querySelectorAll('#ftype button').forEach(b=>b.onclick=()=>{ftype=b.dataset.ft;renderPanel();const c=fieldP()[0];chord(c.pc,c.q);showChord(c.pc,c.q,c.name)});
+document.querySelectorAll('#fsev button').forEach(b=>b.onclick=()=>{sev=+b.dataset.sv;renderPanel();const c=fieldP()[0];chord(c.pc,c.q)});
+function renderStory(){
+  const f=fieldP(),fl=FEELS[ftype],idx=[0,3,4,0];
+  $('story').innerHTML=idx.map((i,n)=>`${n?'<span class="ar">→</span>':''}<div class="st" data-n="${n}">${face(fl[i],34)}<b>${disp(f[i].name)}</b><span>grau ${dn(f[i].deg)} · ${FACE[fl[i]][0]}</span></div>`).join('');
+  const FAM=[['Repouso',[0,2,5],'Sensação de chegada. O 1 é a casa; o 3 e o 6 são parentes próximos dele.'],
+    ['Afastamento',[1,3],'Sai de casa sem pressa e prepara o caminho para a tensão.'],
+    ['Tensão',[4,6],'Fica suspenso e pede para voltar ao 1. É o que faz o final soar como final.']];
+  $('fams').innerHTML=FAM.map(([t,ix,d],k)=>`<button class="fam" data-f="${k}"><span class="fc">${ix.map(i=>face(fl[i],30)).join('')}</span><span><b>${t}: ${ix.map(i=>disp(f[i].name)+' ('+dn(f[i].deg)+')').join(', ')}</b><span class="dd">${d}</span></span></button>`).join('');
+  $('fams').dataset.ix=JSON.stringify(FAM.map(x=>x[1]));
+}
+$('bStory').onclick=()=>{const f=fieldP(),idx=[0,3,4,0];seq(idx.map(i=>f[i]),n=>document.querySelectorAll('#story .st').forEach(e=>e.classList.toggle('on',+e.dataset.n===n)))};
+$('fams').addEventListener('click',e=>{const b=e.target.closest('.fam');if(!b)return;const ix=JSON.parse($('fams').dataset.ix)[+b.dataset.f],f=fieldP();
+  document.querySelectorAll('.fam').forEach(x=>x.classList.toggle('on',x===b));seq(ix.map(i=>f[i]),n=>{if(n<0)b.classList.remove('on')},1)});
+function chipOn(i){document.querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i))}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=fieldP()[+b.dataset.c];chord(c.pc,c.q);showChord(c.pc,c.q,c.name);chipOn(+b.dataset.c);setTimeout(()=>chipOn(-1),600)});
+function baseHint(){const f=fieldP();
+  if(view==='min'&&ftype==='natural')return[`Graus 4, 1 e 5 nos menores; 6, 3 e 7 nos maiores.`,`O 2 (${disp(f[1].name)}) fica na faixa de dentro.`];
+  if(view==='min')return[`O 5 vira ${disp(f[4].name)} (laranja, faixa de fora).`,`O 2 é ${disp(f[1].name)} e o 7 vira ${disp(f[6].name)}.`];
+  if(ftype!=='harmonico')return['',''];
+  const R=mod(cur+1);
+  return[`Menor harmônico: o 5 vira ${disp(f[4].name)} (em laranja).`,`${disp(KN[R])} sai e entra ${disp(f[6].name)}, o 7, fora da roda.`]}
+function hint(a,b=''){$('cHint').innerHTML=a?`<tspan x="300" dy="0">${a}</tspan><tspan x="300" dy="16">${b}</tspan>`:'';$('wHint').textContent=a?a+' '+b:'';$('wHint').hidden=!a}
+function act(g){
+  const i=+g.dataset.i,t=g.dataset.t,id=t+i,minor=t==='m';
+  const fb=q=>['','7','maj7','+'].includes(q)?'M':['m','m7'].includes(q)?'m':'d';
+  let c=t==='V'?{pc:mod(KEYS[i]+4),q:'',name:spell(mod(KEYS[i]+4),i)}:t==='d'?{pc:mod(KEYS[i]+11),q:'°',name:spell(mod(KEYS[i]+11),i)+'°'}
+    :minor?{pc:mod(KEYS[i]+9),q:'m',name:MN[i]}:{pc:KEYS[i],q:'',name:KN[i]};
+  {const inF=fieldP().find(x=>x.pc===c.pc&&fb(x.q)===fb(c.q));
+   if(inF)c={pc:c.pc,q:inF.q,name:inF.name};
+   else if(sev){const q={M:t==='V'?'7':'maj7',m:'m7',d:'ø'}[fb(c.q)];c={pc:c.pc,q,name:c.name.replace(/°$/,'').replace(/m$/,'')+SUF[q]}}}
+  if(t==='V'||t==='d'){chord(c.pc,c.q);showChord(c.pc,c.q,c.name);pend=null;
+    document.querySelectorAll('.sec.pend').forEach(x=>x.classList.remove('pend'));
+    const f=fieldP(),k=f.findIndex(x=>x.pc===c.pc&&fb(x.q)===fb(c.q));
+    hint(k>=0?`${disp(c.name)} é o grau ${dn(f[k].deg)} neste tom.`:`${disp(c.name)} está fora deste campo.`,t==='V'?'Faixa do 5 do menor harmônico.':'Faixa dos diminutos.');return}
+  const isCur=cur===i&&(minor?ftype!=='maior':ftype==='maior');
+  document.querySelectorAll('.sec.pend').forEach(x=>x.classList.remove('pend'));
+  if(pend===id&&!isCur){pend=null;selectKey(i,t);const h=fieldP()[0];chord(h.pc,h.q);showChord(h.pc,h.q,h.name);return}
+  chord(c.pc,c.q);showChord(c.pc,c.q,c.name);
+  if(isCur){pend=null;hint(...baseHint());return}
+  pend=id;g.classList.add('pend');
+  const f=fieldP(),k=f.findIndex(x=>x.pc===c.pc&&famF(x.q)===famF(c.q));
+  hint(k>=0?`${disp(c.name)} é o grau ${dn(f[k].deg)} neste tom.`:`${disp(c.name)} está fora deste campo.`,'Toque de novo para mudar de tom.');
+}
+$('wheel').addEventListener('click',e=>{const g=e.target.closest('.sec');if(g)act(g)});
+$('wheel').addEventListener('keydown',e=>{const g=e.target.closest('.sec');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(g)}});
+function playIdx(idx){const f=fieldP();seq(idx.map(i=>f[i]),i=>chipOn(i<0?-1:idx[i]))}
+$('bProg1').onclick=()=>playIdx([0,3,4,0]);
+$('bProg2').onclick=()=>playIdx([0,4,5,3]);
+$('bScale').onclick=()=>{audio();const d=FDEF[ftype];let r=60+mod(KEYS[cur]+d.root);if(r>66)r-=12;const t=ac.currentTime+.05;d.sc.forEach((s,i)=>playNote(r+s,t+i*.32,.5,.13,0))};
+const nm=(pc,q)=>spell(pc,cur)+SUF[q];
+function passage(i){
+  const f=fieldP(),t=f[i],I=f[0],minorT=['m','m7'].includes(t.q)||t.base==='m',ii={pc:mod(t.pc+2),q:minorT?'ø':'m7'},V={pc:mod(t.pc+7),q:'7'};
+  ii.name=nm(ii.pc,ii.q);V.name=nm(V.pc,V.q);
+  const list=i===0?[ii,V,t]:[I,ii,V,t];
+  const inField=f.find(c=>c.pc===V.pc&&(c.q==='7'||(!sev&&c.q==='')));
+  $('passTxt').textContent=i===0
+    ?`2 – 5 – 1 em ${disp(I.name)}: ${disp(ii.name)} → ${disp(V.name)} → ${disp(I.name)}. É a passagem mais usada para firmar ou voltar ao tom.`
+    :`Saindo de ${disp(I.name)} para chegar em ${disp(t.name)}: ${disp(ii.name)} → ${disp(V.name)} → ${disp(t.name)}. `+
+      (inField?`Aqui o ${disp(V.name)} já mora no campo (é o grau ${dn(inField.deg)}), então a passagem soa natural.`
+              :`O ${disp(V.name)} não é do campo: entra só para preparar o grau ${dn(t.deg)}. Por isso se chama dominante secundária (o 5 do grau ${dn(t.deg)}).`)+
+      (minorT?' O 2 vira meio-diminuto porque o destino é menor.':'');
+  document.querySelectorAll('#pass button').forEach(b=>b.classList.toggle('on',+b.dataset.t===i));
+  seq(list,k=>{if(k>=0&&big())showChord(list[k].pc,list[k].q,list[k].name)});
+}
+$('pass').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)passage(+b.dataset.t)});
+$('bTwo').onclick=()=>passage(0);
+selectKey(0,'M');
+
+/* ---------- mapa de modulação ---------- */
+const S=350,Q=(r,i)=>[S+r*Math.cos(ang(i)),S+r*Math.sin(ang(i))];
+const COL={M:'#ff5c7a',D:'#ffd60a',m:'#40d6c8'};
+const R0=118,RV=178,RII=236,RVI=294;
+const nodes=[];
+for(let k=0;k<12;k++){
+  const r=KEYS[k];
+  nodes.push({id:'k'+k,k,role:'I',pc:r,q:'',name:KN[k],r:R0,c:COL.M,rad:24,key:1});
+  nodes.push({id:'v'+k,k,role:'V7',pc:mod(r+7),q:'7',name:spell(mod(r+7),k)+'7',r:RV,c:COL.D,rad:20});
+  nodes.push({id:'i'+k,k,role:'ii',pc:mod(r+2),q:'m7',name:spell(mod(r+2),k)+'m7',r:RII,c:COL.m,rad:20});
+  nodes.push({id:'s'+k,k,role:'vi',pc:mod(r+9),q:'m',name:spell(mod(r+9),k)+'m',r:RVI,c:COL.m,rad:21});
+}
+let s=`<title>Mapa de modulação</title><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>`;
+s+=`<circle cx="${S}" cy="${S}" r="${R0}" fill="none" stroke="#2a2b33" stroke-width="1.5"/>`;
+for(let k=0;k<12;k++){
+  const pts=[RVI-21,RII+20,RII-20,RV+20,RV-20,R0+24].map(r=>Q(r,k));
+  s+=`<g id="ln${k}" class="sp"><line x1="${pts[0][0]}" y1="${pts[0][1]}" x2="${pts[1][0]}" y2="${pts[1][1]}" marker-end="url(#ah)"/><line x1="${pts[2][0]}" y1="${pts[2][1]}" x2="${pts[3][0]}" y2="${pts[3][1]}" marker-end="url(#ah)"/><line x1="${pts[4][0]}" y1="${pts[4][1]}" x2="${pts[5][0]}" y2="${pts[5][1]}" marker-end="url(#ah)"/></g>`;
+}
+nodes.forEach(n=>{const[x,y]=Q(n.r,n.k);
+  s+=`<g class="nd${n.key?' key':''}" id="n_${n.id}" data-id="${n.id}" style="color:${n.c}" tabindex="0" role="button" aria-label="${n.name}"><circle cx="${x}" cy="${y}" r="${n.rad}" stroke="${n.c}"/><text x="${x}" y="${y}" fill="${n.c}">${disp(n.name)}</text></g>`});
+s+=`<text x="${S}" y="${S+5}" text-anchor="middle" style="font:600 15px var(--font);fill:#a1a1a6">6 → 2 → 5 → 1</text>`;
+$('star').innerHTML=s;
+
+const opts=KN.map((n,i)=>`<option value="${i}">${disp(n)} maior</option>`).join('');
+$('sO').innerHTML=opts;$('sD').innerHTML=opts;
+let O=0,D=2,clickTurn=0,route=[];
+const same=(a,b)=>a.pc===b.pc&&a.q===b.q;
+const fam=q=>({m7:'m',maj7:'','ø':'°','°7':'°'}[q]??q),sameF=(a,b)=>a.pc===b.pc&&fam(a.q)===fam(b.q);
+function dist(a,b){const d=mod(a-b);return Math.min(d,12-d)}
+function build(){
+  $('sO').value=O;$('sD').value=D;
+  document.querySelectorAll('.nd').forEach(g=>g.classList.remove('hot','o','now'));
+  document.querySelectorAll('.sp').forEach(g=>g.classList.remove('hot'));
+  if(O===D){route=[{role:'Você já está aqui',pc:KEYS[O],q:'',name:KN[O]}];
+    $('why').textContent='Origem e destino são o mesmo tom. Escolha outro destino.';draw();return}
+  const fo=field(O),fd=field(D);
+  const common=fd.filter(c=>fo.some(x=>same(x,c)));
+  const cand=common.filter(c=>c.deg!=='I'&&!(c.pc===KEYS[O]&&c.q===''));
+  const pref=['ii','IV','vi','iii','V','vii°'];
+  cand.sort((a,b)=>pref.indexOf(a.deg)-pref.indexOf(b.deg));
+  const piv=cand[0];let dO='';
+  route=[{role:'Tom de origem (1)',pc:KEYS[O],q:'',name:KN[O]}];
+  if(piv){dO=fo.find(x=>same(x,piv)).deg;route.push({role:`Pivô: grau ${dn(dO)} lá, ${dn(piv.deg)} cá`,pc:piv.pc,q:piv.q,name:piv.name})}
+  if(!piv||piv.deg!=='ii'){const ii=fd[1];route.push({role:'2 do destino',pc:ii.pc,q:'m7',name:ii.name+'7'})}
+  route.push({role:'5 (V7) do destino',pc:mod(KEYS[D]+7),q:'7',name:spell(mod(KEYS[D]+7),D)+'7'});
+  route.push({role:'Novo tom (1)',pc:KEYS[D],q:'',name:KN[D]});
+  const dd=dist(O,D);
+  $('why').textContent=`${disp(KN[O])} e ${disp(KN[D])} estão a ${dd} ${dd>1?'casas':'casa'} na roda e têm ${common.length} ${common.length===1?'acorde':'acordes'} em comum`+
+    (piv?`. ${disp(piv.name)} faz a ponte: é o grau ${dn(dO)} em ${disp(KN[O])} e o ${dn(piv.deg)} em ${disp(KN[D])}. Depois o 5 (V7) confirma o novo tom.`
+        :`, então não há ponte natural. A saída é a modulação direta: ir ao 2 e ao 5 (V7) de ${disp(KN[D])} logo de cara.`);
+  $('n_k'+O).classList.add('o');
+  ['k','v','i','s'].forEach(p=>{const n=nodes.find(x=>x.id===p+D);if(p!=='s'&&route.some(r=>sameF(r,n)))$('n_'+n.id).classList.add('hot')});
+  $('ln'+D).classList.add('hot');
+  if(piv){const hit=nodes.find(n=>n.k===D&&sameF(n,piv))||nodes.find(n=>n.key&&sameF(n,piv));if(hit)$('n_'+hit.id).classList.add('hot')}
+  draw();
+}
+function draw(){$('route').innerHTML=route.map((r,i)=>`<button class="rc" data-r="${i}"><b>${disp(r.name)}</b><span>${r.role}</span></button>`).join('')}
+function rcOn(i){document.querySelectorAll('.rc').forEach((b,j)=>b.classList.toggle('on',j===i))}
+$('route').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;const r=route[+b.dataset.r];chord(r.pc,r.q);showChord(r.pc,r.q,r.name);rcOn(+b.dataset.r);setTimeout(()=>rcOn(-1),600)});
+$('sO').onchange=e=>{O=+e.target.value;build()};
+$('sD').onchange=e=>{D=+e.target.value;build()};
+$('bSwap').onclick=()=>{[O,D]=[D,O];build()};
+$('bRoute').onclick=()=>seq(route,i=>{rcOn(i);document.querySelectorAll('.nd').forEach(g=>g.classList.remove('now'));
+  if(i>=0){const r=route[i];const n=(i===0?nodes.find(x=>x.id==='k'+O):null)||nodes.find(x=>x.k===D&&sameF(x,r))||nodes.find(x=>x.key&&sameF(x,r));if(n)$('n_'+n.id).classList.add('now')}});
+function nodeAct(g){const n=nodes.find(x=>x.id===g.dataset.id);chord(n.pc,n.q);showChord(n.pc,n.q,n.name);
+  g.classList.add('now');setTimeout(()=>g.classList.remove('now'),500);
+  if(n.key){if(clickTurn===0){O=n.k;clickTurn=1}else{D=n.k;clickTurn=0}build()}}
+$('star').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)nodeAct(g)});
+$('star').addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nodeAct(g)}});
+
+const cnt=[1,2,3,4,5,6].map(d=>field(0).filter(c=>field(d).some(x=>same(x,c))).length);
+$('bars').innerHTML='<p class="k" style="color:#a1a1a6;margin:0 0 4px">Acordes em comum conforme a distância na roda</p>'+
+  cnt.map((c,i)=>`<div class="bar"><span>${i+1} ${i?'casas':'casa'}</span><div><i style="width:${c/7*100}%"></i></div><b>${c}</b></div>`).join('');
+build();
+
+/* ---------- acorde no braço ---------- */
+const OPEN={
+  '0':[-1,3,2,0,1,0],'2':[-1,-1,0,2,3,2],'4':[0,2,2,1,0,0],'7':[3,2,0,0,0,3],'9':[-1,0,2,2,2,0],
+  '2m':[-1,-1,0,2,3,1],'4m':[0,2,2,0,0,0],'9m':[-1,0,2,2,1,0],
+  '07':[-1,3,2,3,1,0],'27':[-1,-1,0,2,1,2],'47':[0,2,0,1,0,0],'77':[3,2,0,0,0,1],'97':[-1,0,2,0,2,0],'117':[-1,2,1,2,0,2],
+  '2m7':[-1,-1,0,2,1,1],'4m7':[0,2,0,0,0,0],'9m7':[-1,0,2,0,1,0],
+  '0maj7':[-1,3,2,0,0,0],'5maj7':[-1,-1,3,2,1,0],'9maj7':[-1,0,2,1,2,0],'2maj7':[-1,-1,0,2,2,2]};
+const _=null;
+const TPL={
+ '':[['Forma de Mi (E)','CAGED',0,[0,2,2,1,0,0],1],['Forma de Ré (D)','CAGED',2,[_,_,0,2,3,2]],['Forma de Dó (C)','CAGED',1,[_,0,-1,-3,-2,-3]],
+     ['Forma de Lá (A)','CAGED',1,[_,0,2,2,2,0],1],['Forma de Sol (G)','CAGED',0,[0,-1,-3,-3,-3,0]],
+     ['Tríade nas 3 cordas agudas','Guitarra',5,[_,_,_,1,0,0]],['Tríade aguda, 1ª inversão','Guitarra',4,[_,_,_,-1,0,-1]],['Tríade aguda, 2ª inversão','Guitarra',3,[_,_,_,0,0,-2]],
+     ['Power chord (só tônica e quinta)','Guitarra',0,[0,2,2,_,_,_]],['Power chord na 5ª corda','Guitarra',1,[_,0,2,2,_,_]]],
+ m:[['Forma de Mi menor (Em)','CAGED',0,[0,2,2,0,0,0],1],['Forma de Ré menor (Dm)','CAGED',2,[_,_,0,2,3,1]],['Forma de Dó menor (Cm)','CAGED',1,[_,0,-2,-3,-2,_]],
+     ['Forma de Lá menor (Am)','CAGED',1,[_,0,2,2,1,0],1],
+     ['Tríade nas 3 cordas agudas','Guitarra',5,[_,_,_,0,0,0]],['Tríade aguda, 1ª inversão','Guitarra',4,[_,_,_,-1,0,-2]],['Tríade aguda, 2ª inversão','Guitarra',3,[_,_,_,0,-1,-2]],
+     ['Power chord (só tônica e quinta)','Guitarra',0,[0,2,2,_,_,_]]],
+ '7':[['Forma de Mi (E7)','CAGED',0,[0,2,0,1,0,0],1],['Forma de Ré (D7)','CAGED',2,[_,_,0,2,1,2]],['Forma de Dó (C7)','CAGED',1,[_,0,-1,0,-2,-3]],
+     ['Forma de Lá (A7)','CAGED',1,[_,0,2,0,2,0],1],['Shell de jazz na 6ª corda','Guitarra',0,[0,_,0,1,_,_]],['Shell de jazz na 5ª corda','Guitarra',1,[_,0,_,0,2,_]]],
+ m7:[['Forma de Mi (Em7)','CAGED',0,[0,2,0,0,0,0],1],['Forma de Ré (Dm7)','CAGED',2,[_,_,0,2,1,1]],['Forma de Lá (Am7)','CAGED',1,[_,0,2,0,1,0],1],
+     ['Shell de jazz na 6ª corda','Guitarra',0,[0,_,0,0,_,_]],['Shell de jazz na 5ª corda','Guitarra',1,[_,0,_,0,1,_]]],
+ maj7:[['Forma de Mi (E7M)','CAGED',0,[0,_,1,1,0,_]],['Forma de Ré (D7M)','CAGED',2,[_,_,0,2,2,2]],['Forma de Dó (C7M)','CAGED',1,[_,0,-1,-3,-3,-3]],
+     ['Forma de Lá (A7M)','CAGED',1,[_,0,2,1,2,0]],['Shell de jazz na 5ª corda','Guitarra',1,[_,0,_,1,2,_]]],
+ 'ø':[['Meio-diminuto na 5ª corda','Violão',1,[_,0,1,0,1,_]],['Meio-diminuto na 6ª corda','Guitarra',0,[0,_,0,0,-1,_]],['Meio-diminuto na 4ª corda','Guitarra',2,[_,_,0,1,1,1]]],
+ '+':[['Aumentado na 5ª corda','Violão',1,[_,0,-1,-2,-2,_]],['Aumentado na 6ª corda','Guitarra',0,[0,_,2,1,1,_]],['Tríade aumentada aguda','Guitarra',3,[_,_,_,0,0,-1]]],
+ '°7':[['Diminuto com sétima na 5ª corda','Violão',1,[_,0,1,-1,1,_]],['Diminuto com sétima na 4ª corda','Guitarra',2,[_,_,0,1,0,1]],['Diminuto com sétima na 6ª corda','Guitarra',0,[0,_,-1,0,-1,_]]],
+ '°':[['Diminuto na 5ª corda','Violão',1,[_,0,1,2,1,_]],['Diminuto com sétima na 4ª corda','Guitarra',2,[_,_,0,1,0,1]]]
+};
+const shapeCache={};
+function shapes(pc,q){
+  const key=pc+q;if(shapeCache[key])return shapeCache[key];
+  const out=[],seen=new Set(),add=(f,n,cat,b)=>{const k=f.join(',');if(!seen.has(k)){seen.add(k);out.push({f,n,cat,b})}};
+  if(OPEN[key])add(OPEN[key],'Acorde aberto','Violão',0);
+  (TPL[q]||[]).forEach(([n,cat,s,rel,bar])=>{
+    let r=mod(pc-OPN[s]);const mk=()=>rel.map(x=>x==null?-1:x+r);let f=mk();
+    if(f.some((x,i)=>rel[i]!=null&&x<0)){r+=12;f=mk()}
+    if(Math.max(...f)>15&&f.every((x,i)=>rel[i]==null||x-12>=0)){r-=12;f=mk()}
+    add(f,n,cat,bar&&r>0?r:0);
+  });
+  const lo=f=>{const p=f.filter(x=>x>0);return p.length?Math.min(...p):0};
+  const head=out[0]&&out[0].n==='Acorde aberto'?[out.shift()]:[];
+  out.sort((a,b)=>lo(a.f)-lo(b.f));
+  return shapeCache[key]=head.concat(out);
+}
+let popC=null,popI=0;
+function diagram(sh,pc,flat){
+  const f=sh.f,pos=f.filter(x=>x>0),mx=Math.max(0,...pos),mn=pos.length?Math.min(...pos):1;
+  const base=mx<=5?1:mn,X=i=>30+i*32,Y=r=>50+r*38;
+  let g='';
+  g+=base===1?`<rect x="28" y="44" width="164" height="7" rx="2" fill="#1d1d1f"/>`:`<text class="ttxt" x="10" y="${Y(.5)}">${base}ª</text>`;
+  for(let r=0;r<=5;r++)g+=`<line x1="30" y1="${Y(r)}" x2="190" y2="${Y(r)}" stroke="#c7c7cc" stroke-width="${r?1.5:2}"/>`;
+  for(let i=0;i<6;i++)g+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(5)}" stroke="#8e8e93" stroke-width="${1.2+(5-i)*.25}"/>`;
+  if(sh.b){const idx=f.map((x,i)=>x===sh.b?i:-1).filter(i=>i>=0);const y=Y(sh.b-base+.5);
+    g+=`<rect x="${X(idx[0])-13}" y="${y-13}" width="${X(idx[idx.length-1])-X(idx[0])+26}" height="26" rx="13" fill="#1d1d1f"/>`}
+  const names=[];
+  f.forEach((x,i)=>{
+    if(x<0){g+=`<text class="ttxt" x="${X(i)}" y="30" style="font-size:16px">×</text>`;names.push('');return}
+    const npc=(STR[i]+x)%12,root=npc===pc,n=(flat?FL:SH)[npc];names.push(n);
+    if(x===0){g+=`<circle cx="${X(i)}" cy="30" r="7" fill="none" stroke="${root?'#0071e3':'#1d1d1f'}" stroke-width="2"/>`;return}
+    const y=Y(x-base+.5);
+    g+=`<circle cx="${X(i)}" cy="${y}" r="13" fill="${root?'#0071e3':'#1d1d1f'}"/><text class="dot" x="${X(i)}" y="${y}">${disp(n).slice(0,2)}</text>`;
+  });
+  f.forEach((x,i)=>{if(x>=0)g+=`<text class="ttxt" x="${X(i)}" y="${Y(5)+22}">${disp(names[i])}</text>`});
+  return g;
+}
+const QN={'':'maior',m:'menor','7':'com sétima (dominante)','°':'diminuto',m7:'menor com sétima',maj7:'maior com sétima maior','ø':'meio-diminuto','+':'aumentado','°7':'diminuto com sétima'};
+function renderPop(){
+  const c=popC,list=shapes(c.pc,c.q),n=list.length,sh=list[mod(popI)%n],flat=c.name[1]==='b';
+  const pos=sh.f.filter(x=>x>0),at=pos.length?Math.min(...pos):0;
+  $('popName').textContent=disp(c.name);
+  {const fe=feelFor(c),F=FACE[fe.t];$('popFeel').innerHTML=`${face(fe.t,34)}<span><b>${F[0]}</b> (${fe.ctx}). ${F[5]}</span>`}
+  $('popQ').textContent=QN[c.q];
+  $('popCat').textContent=sh.cat;$('popCat').className='cat '+(sh.cat==='Guitarra'?'gt':sh.cat==='CAGED'?'cg':'vl');
+  $('popShape').textContent=sh.n+(sh.f.includes(0)?' · usa cordas soltas':` · a partir da ${at}ª casa`);
+  $('popSvg').innerHTML=diagram(sh,c.pc,flat);
+  $('popN').textContent=`Posição ${mod(popI)%n+1} de ${n}`;$('popN2').textContent=`${mod(popI)%n+1} / ${n}`;
+  const ct=IV[c.q].map(i=>disp((flat?FL:SH)[(c.pc+i)%12]));
+  $('popNotes').textContent='Notas: '+ct.join(' · ')+'. Azul é a tônica.';
+}
+function strum(){if(!popC)return;audio();const l=shapes(popC.pc,popC.q),f=l[mod(popI)%l.length].f,t=ac.currentTime+.03;let k=0;
+  f.forEach((x,i)=>{if(x>=0){playNote(STR[i]+x+12*(STR[i]+x<48),t+k*.014,1.8,k===0?.15:.09,(k-2)*.15);k++}})}
+function showChord(pc,q,name){popC={pc,q,name};popI=0;renderPop();$('pop').classList.add('open')}
+$('popX').onclick=()=>$('pop').classList.remove('open');
+$('popPlay').onclick=strum;
+$('popNext').onclick=()=>{popI++;renderPop();strum()};
+$('popPrev').onclick=()=>{popI--;renderPop();strum()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').classList.remove('open');
+  if($('pop').classList.contains('open')&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')$('popNext').click();if(e.key==='ArrowLeft')$('popPrev').click()}});
+/* ---------- exemplos guiados ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ch=n=>{const m=n.match(/^([A-G])([#b]?)(maj7|m7|m|7|°7|°|ø|\+)?$/);let pc=SH.indexOf(m[1]);if(m[2]==='#')pc++;if(m[2]==='b')pc--;return{pc:mod(pc),q:m[3]||'',name:n}};
+const big=()=>window.innerWidth>760;
+function flash(c){let g=null;if(c.q==='')g=document.querySelector(`.maj[data-i="${KEYS.indexOf(c.pc)}"]`);else if(c.q==='m')g=document.querySelector(`.mi[data-i="${KEYS.indexOf(mod(c.pc+3))}"]`);
+  if(g){g.classList.add('flash');setTimeout(()=>g.classList.remove('flash'),650)}}
+let demoId=0;
+async function playList(names,id,gap=780){for(const n of names){if(id!==demoId)return;const c=ch(n);chord(c.pc,c.q,undefined,.9);flash(c);if(big())showChord(c.pc,c.q,c.name);await sleep(gap)}}
+const DEMOS={
+ 1:['Qual a armadura de A?',[[()=>selectKey(0,'M'),'Comece no C, no topo da roda. Ele não tem sustenido nem bemol.',['C']],
+   [()=>selectKey(1,'M'),'Ande uma casa no sentido do relógio: G. Ganhou 1 sustenido, o F♯.',['G']],
+   [()=>selectKey(2,'M'),'Mais uma casa: D. Agora são 2 sustenidos, F♯ e C♯.',['D']],
+   [()=>selectKey(3,'M'),'Mais uma: A. São 3 sustenidos, F♯, C♯ e G♯. Regra: 3 casas, 3 sustenidos.',['A']]]],
+ 2:['Qual a armadura de E♭?',[[()=>selectKey(0,'M'),'Comece no C, sem acidentes.',['C']],
+   [()=>selectKey(11,'M'),'Ande uma casa no sentido contrário: F. Ganhou 1 bemol, o B♭.',['F']],
+   [()=>selectKey(10,'M'),'Mais uma: B♭. Agora são 2, B♭ e E♭.',['Bb']],
+   [()=>selectKey(9,'M'),'Mais uma: E♭. São 3 bemóis, B♭, E♭ e A♭. Repare que o próprio nome do tom é o penúltimo bemol.',['Eb']]]],
+ 3:['Qual o relativo menor de E♭?',[[()=>selectKey(9,'M'),'Ache E♭ na roda de fora.',['Eb']],
+   [()=>selectKey(9,'m'),'Olhe logo embaixo: Cm. Ele é o relativo menor de E♭.',['Cm']],
+   [null,'Ouça os dois em seguida. São as mesmas notas, mas E♭ soa alegre e Cm soa mais triste.',['Eb','Cm','Eb','Cm']]]],
+ 4:['Monte o campo harmônico de G',[[()=>selectKey(1,'M'),'Ache G. Ele é o grau 1, o centro do campo.',['G']],
+   [null,'O vizinho da esquerda é C: é o grau 4.',['C']],
+   [null,'O vizinho da direita é D: é o grau 5.',['D']],
+   [null,'Agora desça para a roda de dentro. Embaixo de C está Am: o grau 2.',['Am']],
+   [null,'Embaixo de G está Em: o grau 6.',['Em']],
+   [null,'Embaixo de D está Bm: o grau 3.',['Bm']],
+   [null,'Só falta o grau 7, F♯°, que não cabe na roda. Ouça o campo inteiro em ordem: G, Am, Bm, C, D, Em, F♯°.',['G','Am','Bm','C','D','Em','F#°']]]],
+ 5:['Descobrir o tom de uma música',[[null,'A cifra tem G, C, D e Em. Ouça e veja onde cada um fica na roda.',['G','C','D','Em']],
+   [()=>selectKey(1,'M'),'G, C e D estão lado a lado por fora. O do meio, G, é o tom.',['C','G','D']],
+   [null,'E o Em está logo embaixo de G: é o grau 6 do mesmo campo. A música está em G maior.',['Em','G']]]],
+ 6:['Transpor de C para D',[[()=>selectKey(0,'M'),'A música original, em C: C, Am, F, G.',['C','Am','F','G']],
+   [()=>selectKey(2,'M'),'D está 2 casas à direita de C. Então ande 2 casas com cada acorde: C vira D, Am vira Bm, F vira G, G vira A.',[]],
+   [null,'Ouça a versão nova: D, Bm, G, A. A distância entre os acordes não mudou, por isso a música soa igual, só mais aguda.',['D','Bm','G','A']]]],
+ 7:['A progressão do louvor em E',[[()=>selectKey(4,'M'),'Em E maior, o campo é E, F♯m, G♯m, A, B, C♯m e D♯°.',['E']],
+   [null,'Pegue os graus 1, 5, 6 e 4: E, B, C♯m e A.',['E','B','C#m','A']],
+   [null,'Agora repita. Esse ciclo sustenta músicas inteiras e funciona em qualquer tom da roda.',['E','B','C#m','A','E']]]]
+};
+async function runDemo(n){
+  const id=++demoId,[title,steps]=DEMOS[n];
+  $('demo').hidden=false;$('demoK').textContent=title;
+  $('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  await sleep(450);
+  for(let i=0;i<steps.length;i++){
+    if(id!==demoId)return;
+    const[fn,txt,list]=steps[i];if(fn)fn();
+    $('demoK').textContent=`${title} · passo ${i+1} de ${steps.length}`;$('demoT').textContent=txt;
+    await sleep(700);await playList(list,id);await sleep(1700);
+  }
+  if(id===demoId)$('demoK').textContent=title+' · fim';
+}
+document.querySelectorAll('.demo-b').forEach(b=>b.onclick=()=>runDemo(+b.dataset.demo));
+$('demoStop').onclick=()=>{demoId++;$('demo').hidden=true};
+
+const PRE=[[0,1,'Para o vizinho: C → G','O passo mais suave da roda. Os dois tons dividem 4 acordes.'],
+  [0,2,'Subir um tom: C → D','Muito usado no fim do louvor para dar mais energia.'],
+  [0,7,'Subir meio tom: C → D♭','O famoso “sobe o tom” do último verso. Não há acorde em comum, então o V7 faz todo o trabalho.'],
+  [1,0,'Ir para o 4: G → C','Dá a sensação de abrir, de chegar a um lugar novo. Comum na ponte da música.']];
+$('presets').innerHTML=PRE.map((p,i)=>`<button class="pill" data-p="${i}">${p[2]}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRE[+b.dataset.p];O=p[0];D=p[1];build();$('ex').textContent=p[3];$('bRoute').click()});
+['sO','sD','bSwap'].forEach(id=>$(id).addEventListener(id==='bSwap'?'click':'change',()=>$('ex').textContent=''));
+if(window.innerWidth<=600){const w=$('starwrap');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2}
+
+}
+</script>
+</body>
+</html>
